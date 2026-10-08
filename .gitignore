@@ -1,0 +1,40 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Raw experimental data
+data/raw/*
+!data/raw/README.md
+!data/raw/healthy_living_data.xlsx
+
+# Processed/private data
+data/processed/*
+!data/processed/README.md
+
+# Generated figures and outputs
+figures/*
+!figures/README.md
+!figures/Figure1_process_profiles.png
+!figures/Figure2_dcw_smoothing.png
+!figures/Figure3_qO2_qCO2.png
+!figures/Figure4_weight_filtering.png
+!figures/Figure5_growth_rate.png
+
+outputs/*
+!outputs/README.md
+!outputs/growth_rate_summary.csv
+!outputs/gas_exchange_summary.csv
+!outputs/specific_gas_exchange_summary.csv
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+~$*
