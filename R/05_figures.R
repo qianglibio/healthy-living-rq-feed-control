@@ -78,8 +78,8 @@ p_process <- ggplot(
     scales = "free_y",
     labeller = as_labeller(c(
       RQ = "RQ",
-      OUR = "OUR (mmol l⁻¹ h⁻¹)",
-      CER = "CER (mmol l⁻¹ h⁻¹)",
+      OUR = "OUR (mmol kg⁻¹ h⁻¹)",
+      CER = "CER (mmol kg⁻¹ h⁻¹)",
       Feed1 = "Feed pump speed (rpm)",
       Ethanol = "Ethanol (ppm)",
       Capacitance = "Capacitance (pF cm⁻¹)"
@@ -144,7 +144,7 @@ p_dcw <- ggplot(
   ) +
   labs(
     x = "Fed-batch time (h)",
-    y = expression(DCW~"(g l"^{-1}*")"),
+    y = expression(DCW~"(g kg"^{-1}*")"),
     colour = "",
     linetype = ""
   ) +
@@ -219,6 +219,7 @@ p_q <- ggplot(
 print(p_q)
 
 
+
 # ------------------------------------------------------------
 # Figure 4: Raw and filtered weight
 # ------------------------------------------------------------
@@ -234,6 +235,13 @@ dat_weight_plot <- dat_growth %>%
     cols = c(Weight, Weight_filtered),
     names_to = "Variable",
     values_to = "Weight_value"
+  ) %>%
+  mutate(
+    Variable = factor(
+      Variable,
+      levels = c("Weight", "Weight_filtered"),
+      labels = c("Raw", "Filtered")
+    )
   )
 
 p_weight <- ggplot(
@@ -242,23 +250,16 @@ p_weight <- ggplot(
     x = time_h,
     y = Weight_value,
     colour = `Source.Name`,
-    linetype = Variable,
-    group = interaction(`Source.Name`, Variable)
+    group = `Source.Name`
   )
 ) +
   geom_line(
     linewidth = 0.6,
     na.rm = TRUE
   ) +
-  scale_linetype_manual(
-    values = c(
-      Weight = "dotted",
-      Weight_filtered = "solid"
-    ),
-    labels = c(
-      Weight = "Raw weight",
-      Weight_filtered = "Filtered weight"
-    )
+  facet_grid(
+    Variable ~ .,
+    scales = "free_y"
   ) +
   scale_x_continuous(
     breaks = seq(
@@ -270,12 +271,17 @@ p_weight <- ggplot(
   labs(
     x = "Fed-batch time (h)",
     y = "Weight (kg)",
-    colour = "",
-    linetype = ""
+    colour = ""
   ) +
   theme_bw(base_size = 11) +
   theme(
-    legend.position = "bottom"
+    legend.position = "bottom",
+    strip.background = element_blank(),
+    strip.text.y = element_text(
+      angle = 90,
+      face = "bold"
+    ),
+    panel.spacing.y = unit(0.3, "lines")
   )
 
 print(p_weight)
@@ -371,3 +377,4 @@ if (exists("p_growth")) {
     dpi = 300
   )
 }
+
